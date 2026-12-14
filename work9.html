@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>眼見不一定為憑 | Scott Chuang</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f2e9;color:#202020;font-family:Arial,"Microsoft JhengHei",sans-serif}
+nav{padding:24px 6%;border-bottom:1px solid}
+a{color:inherit}
+header{padding:70px 6%;border-bottom:1px solid}
+.tag{color:#c84432;letter-spacing:3px;font-size:13px;font-weight:bold}
+h1{font-size:clamp(48px,10vw,140px);line-height:.95;letter-spacing:-.05em;margin:25px 0}
+h2{font-size:32px}
+p{line-height:1.9}
+section{padding:50px 6%;border-bottom:1px solid}
+.cover{width:100%;max-width:1000px;display:block;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.work{border:1px solid #222;padding:15px}
+.work img{width:100%;display:block;cursor:zoom-in}
+.number{font-size:40px;font-weight:900;color:#c84432}
+.work h3{margin:8px 0}
+.work p{font-size:14px}
+video{width:100%;max-width:1000px;background:#222}
+footer{padding:30px 6%}
+#viewer{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;z-index:100;padding:30px}
+#viewer img{max-width:95vw;max-height:90vh;object-fit:contain}
+#close{position:absolute;top:15px;right:20px;color:white;background:none;border:none;font-size:40px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="index.html">← SCOTT CHUANG / PORTFOLIO</a>
+</nav>
+
+<header>
+<div class="tag">FINAL PROJECT / 2027 CALENDAR</div>
+<h1>THE ART OF<br>ILLUSION<span style="color:#c84432">.</span></h1>
+<h2>眼見不一定為憑</h2>
+<p>十二個月份，十二場視覺實驗。</p>
+<p>DESIGNED BY SCOTT CHUANG / 莊博宇</p>
+</header>
+
+<section>
+<div class="tag">01 / CONCEPT</div>
+<h2>設計理念</h2>
+<p>我們經常相信眼睛所看見的事物，但視覺並不一定能夠完全反映真實。本作品將十二種視覺錯覺與2027年桌曆結合，透過幾何圖形、色彩對比及空間關係，讓使用者在查看日期的同時，重新探索自己的視覺經驗。</p>
+<p>以現代主義與瑞士平面設計為視覺方向，運用網格系統、資訊層級及不同月份的主題色，建立具有一致性的系列作品。</p>
+<p>A5 橫式｜2027｜13 張系列設計｜AI 協作創作</p>
+</section>
+
+<section>
+<div class="tag">02 / COVER DESIGN</div>
+<h2>封面設計</h2>
+<img class="cover" src="cal00.png" alt="2027桌曆封面" onclick="showImage(this.src)" style="cursor:zoom-in">
+</section>
+
+<section>
+<div class="tag">03 / TWELVE EXPERIMENTS</div>
+<h2>十二場視覺實驗</h2>
+<p>點擊作品即可放大觀看。</p>
+<div class="grid" id="calendar"></div>
+</section>
+
+<section>
+<div class="tag">04 / AI CO-CREATION</div>
+<h2>與 AI 共學</h2>
+<p>從主題發想、視覺心理學知識整理，到版面設計與圖形製作，透過與AI的討論建立完整的設計架構。為了確保日期與幾何圖形的精確性，採用程式化繪製與排版的方式完成系列作品。</p>
+<p>這次創作讓我理解，AI不只是生成圖像的工具，也能協助設計者探索不同可能性。然而，設計者仍需要保有自己的判斷，並檢查資訊的正確性。</p>
+</section>
+
+<section>
+<div class="tag">05 / PROJECT FILM</div>
+<h2>作品介紹影片</h2>
+<video controls preload="none" poster="cal00.png">
+<source src="intro.mp4" type="video/mp4">
+</video>
+</section>
+
+<footer>
+<a href="index.html">← 返回個人作品集</a>
+<p>© 2026 SCOTT CHUANG</p>
+</footer>
+
+<div id="viewer" onclick="closeImage()">
+<button id="close" aria-label="關閉">×</button>
+<img id="large" alt="放大作品">
+</div>
+
+<script>
+const works=[
+["艾賓浩斯錯視","周圍圖形影響大小判斷。"],
+["穆勒萊爾錯視","線段端點影響長度感知。"],
+["龐佐錯視","透視關係影響大小判斷。"],
+["赫林錯視","放射線影響直線感知。"],
+["咖啡牆錯視","色塊排列造成傾斜錯覺。"],
+["坎尼薩三角形","大腦主動補足不存在的輪廓。"],
+["魯賓之杯","圖形與背景的相互轉換。"],
+["佐爾納錯視","交錯線條影響平行判斷。"],
+["波根多夫錯視","遮擋影響線條延伸的判斷。"],
+["棋盤陰影錯視","光影與環境影響明度感知。"],
+["赫曼網格","網格交點產生視覺錯覺。"],
+["內克爾立方體","二維圖形的立體空間歧義。"]
+];
+
+document.getElementById("calendar").innerHTML=
+works.map((w,i)=>{
+const n=String(i+1).padStart(2,"0");
+return `<article class="work">
+<img src="cal${n}.png" alt="${w[0]}" loading="lazy" onclick="showImage(this.src)">
+<div class="number">${n}</div>
+<h3>${w[0]}</h3>
+<p>${w[1]}</p>
+</article>`;
+}).join("");
+
+function showImage(src){
+document.getElementById("large").src=src;
+document.getElementById("viewer").style.display="flex";
+}
+function closeImage(){
+document.getElementById("viewer").style.display="none";
+}
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeImage();
+});
+</script>
+</body>
+</html>
