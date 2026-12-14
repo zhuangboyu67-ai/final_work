@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>莊博宇 Scott | Design Portfolio</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f2e9;color:#202020;font-family:Arial,"Microsoft JhengHei",sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 6%;border-bottom:1px solid #222;gap:20px;flex-wrap:wrap}
+nav a{color:inherit;text-decoration:none;margin-right:16px;font-size:14px}
+header{padding:80px 6%;border-bottom:1px solid #222}
+.tag{font-size:13px;letter-spacing:3px;color:#c84432;font-weight:bold}
+h1{font-size:clamp(60px,12vw,170px);line-height:.85;letter-spacing:-.06em;margin:32px 0}
+h2{font-size:36px;letter-spacing:-1px}
+h3{font-size:24px}
+p{line-height:1.9}
+section{padding:60px 6%;border-bottom:1px solid #222}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tile{display:block;padding:28px;border:1px solid #222;color:inherit;text-decoration:none;transition:.2s}
+.tile:hover{background:#222;color:#fff}
+.num{font-size:56px;font-weight:900;color:#c84432}
+.feature{background:#c84432;color:#fff;padding:40px;margin-top:24px}
+.feature a{color:white}
+footer{padding:30px 6%;font-size:13px}
+.circle{width:100px;height:100px;background:#c84432;border-radius:50%;display:inline-block}
+</style>
+</head>
+<body>
+<nav>
+<strong>SCOTT CHUANG®</strong>
+<div>
+<a href="#about">ABOUT</a>
+<a href="#works">WORKS</a>
+<a href="#calendar">CALENDAR</a>
+</div>
+</nav>
+
+<header>
+<div class="tag">VISUAL COMMUNICATION / PORTFOLIO 2026</div>
+<h1>DESIGN<br>TO SEE<span style="color:#c84432">.</span></h1>
+<h2>莊博宇 SCOTT CHUANG</h2>
+<p>國立政治大學｜傳播學院<br>視覺傳達・平面設計・創意廣告</p>
+</header>
+
+<section id="about">
+<div class="tag">01 / ABOUT ME</div>
+<h2>關於我</h2>
+<p>我是莊博宇，目前就讀國立政治大學傳播學院。
+喜歡透過設計探索日常生活中的各種可能性，
+並以多樣、隨性且大膽的方式進行創作。
+希望透過視覺語言，讓平凡的事物產生不平凡的意義。</p>
+<h3>專長與興趣</h3>
+<div class="grid">
+<div class="tile">GRAPHIC DESIGN<br>平面設計</div>
+<div class="tile">ADVERTISING<br>廣告創意</div>
+<div class="tile">VISUAL ART<br>視覺藝術</div>
+<div class="tile">AI CO-CREATION<br>AI 協作設計</div>
+</div>
+<h3>活動經歷</h3>
+<p>政大廣告營｜公宣、課程及行銷<br>
+聚心鐵人挑戰營｜執行秘書<br>
+政大傳播學院排球隊</p>
+</section>
+
+<section id="works">
+<div class="tag">02 / AI CO-CREATION</div>
+<h2>與 AI 共學</h2>
+<p>視覺傳達設計課程學習與創作紀錄。</p>
+<div class="grid" id="worklist"></div>
+</section>
+
+<section id="calendar">
+<div class="tag">03 / FINAL PROJECT</div>
+<h2>2027 桌曆設計</h2>
+<div class="feature">
+<div>THE ART OF ILLUSION</div>
+<h2>眼見不一定為憑</h2>
+<p>十二個月份，十二場視覺實驗。</p>
+<p>結合視覺錯覺、幾何構成與視覺心理學，
+讓桌曆成為探索觀看方式的日常設計作品。</p>
+<a href="work9.html">探索完整桌曆作品 →</a>
+</div>
+</section>
+
+<footer>
+© 2026 SCOTT CHUANG<br>
+National Chengchi University / Visual Communication Design
+</footer>
+
+<script>
+const titles=[
+"AI 共學作業一",
+"AI 共學作業二",
+"AI 共學作業三",
+"AI 共學作業四",
+"AI 共學作業五",
+"AI 共學作業六",
+"AI 共學作業七",
+"UI/UX 與個人品牌"
+];
+document.getElementById("worklist").innerHTML=titles.map((t,i)=>
+`<a class="tile" href="work${i+1}.html">
+<div class="num">${String(i+1).padStart(2,"0")}</div>
+<h3>${t}</h3>
+查看作品 →
+</a>`).join("");
+</script>
+</body>
+</html>
